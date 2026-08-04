@@ -17,27 +17,13 @@ const gitContentSource = new GitContentSource({
 export const config = defineStackbitConfig({
     stackbitVersion: '~0.7.0',
     ssgName: 'nextjs',
-    nodeVersion: '18',
+    nodeVersion: '22',
     styleObjectModelName: 'ThemeStyle',
-   contentSources: [
-    new GitContentSource({
-      rootPath: __dirname,
-      contentDirs: ["content"],
-      models: [
-        {
-          name: "Page",
-          // Define the model as a page model
-          type: "page",
-          urlPath: "/{slug}",
-          filePath: "content/pages/{slug}.json",
-          fields: [{ name: "title", type: "string", required: true }]
+    contentSources: [gitContentSource],
     presetSource: {
         type: 'files',
         presetDirs: ['sources/local/presets']
-        },
-      })
-   ]
-});
+    },
     siteMap: ({ documents, models }): SiteMapEntry[] => {
         const pageModels = models.filter((model) => model.type === 'page').map((model) => model.name);
         return documents
